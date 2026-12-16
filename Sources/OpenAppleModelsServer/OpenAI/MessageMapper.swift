@@ -62,6 +62,7 @@ enum MessageMapper {
         var knownCallIDs: Set<String> = []
         var batch: ToolBatch?
         var lastRole = ""
+        var lastUserText = ""
 
         func flushUser() {
             guard let parts = pendingUser else { return }
@@ -91,6 +92,7 @@ enum MessageMapper {
                 if !text.isEmpty { instructions.append(text) }
             case "user":
                 let parts = try userParts(message)
+                lastUserText = plainText(parts)
                 if pendingUser == nil {
                     pendingUser = parts
                 } else {
@@ -157,9 +159,16 @@ enum MessageMapper {
                 instructions: joinedInstructions, history: entries, prompt: prompt(parts),
                 promptText: plainText(parts), continuesAfterToolOutput: false)
         case "tool":
+            // An empty prompt after tool output reads to the model as an empty
+            // user turn ("You didn't provide a question"), most often after
+            // several tool rounds or a failed call. Restate the request instead.
+            let request = lastUserText.trimmingCharacters(in: .whitespacesAndNewlines)
+            let nudge = request.isEmpty
+                ? "Continue: use the tool results above to answer."
+                : "Use the tool results above to answer my request: \(request.prefix(600))"
             return MappedConversation(
-                instructions: joinedInstructions, history: entries, prompt: Prompt(""),
-                promptText: "", continuesAfterToolOutput: true)
+                instructions: joinedInstructions, history: entries, prompt: Prompt(nudge),
+                promptText: nudge, continuesAfterToolOutput: true)
         case "assistant":
             throw .invalidRequest(
                 "The last message must be a 'user' or 'tool' message; a trailing 'assistant' message (response prefill) is not supported.",

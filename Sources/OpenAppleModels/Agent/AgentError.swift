@@ -93,8 +93,19 @@ public struct AgentError: Error, Sendable, CustomStringConvertible, Hashable {
         case let error as SystemLanguageModel.Error:
             self.init(.modelUnavailable, error.debugDescription)
         default:
-            self = Self.legacy(error) ?? AgentError(.generationFailed, String(describing: error))
+            self = Self.legacy(error) ?? Self.overflow(error) ?? AgentError(.generationFailed, String(describing: error))
         }
+    }
+
+    /// The token generator rejects a prompt far over the limit with its own
+    /// error type ("Provided 13088 tokens, but the maximum allowed is 8192."),
+    /// which is not a `LanguageModelError`. Classify it as a context overflow
+    /// so that clients receive `context_length_exceeded` and can compact.
+    private static func overflow(_ error: any Error) -> AgentError? {
+        let text = String(describing: error)
+        guard text.contains("maximum allowed is"), text.contains("tokens") else { return nil }
+        let summary = text.components(separatedBy: "::").first ?? text
+        return AgentError(.contextSizeExceeded, "The conversation exceeds the model's context size. \(summary)")
     }
 
     /// Maps the pre-27 `LanguageModelSession.GenerationError` (deprecated in

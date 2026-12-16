@@ -272,15 +272,22 @@ enum ChatCompletionRunner {
             continuation.finish(throwing: error)
         }
 
-        /// Usage estimate (about four characters per token) for completions
-        /// that end without a model response (tool calls, stop sequences).
+        /// Usage estimate for completions that end without a model response
+        /// (tool calls, stop sequences). Counts the tool definitions, which the
+        /// model also reads, at about 3.6 characters per token (measured against
+        /// the system model). An estimate that is too low makes clients such as
+        /// Pi compact too late and overflow the context window.
         private func estimatedUsage(completionText: String) -> CompletionUsage {
+            let toolCharacters = plan.tools.reduce(0) {
+                $0 + $1.name.count + $1.description.count + $1.parameters.json.serialized().count + 40
+            }
             let promptCharacters = (plan.instructions?.count ?? 0)
                 + Agent.render(plan.conversation.history).count
                 + plan.conversation.promptText.count
+                + toolCharacters
             return CompletionUsage(
-                promptTokens: (promptCharacters + 3) / 4,
-                completionTokens: (completionText.count + 3) / 4,
+                promptTokens: (promptCharacters * 10 + 35) / 36,
+                completionTokens: (completionText.count * 10 + 35) / 36,
                 cachedTokens: 0)
         }
     }
