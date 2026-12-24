@@ -1,4 +1,4 @@
-# open-apple-models
+# open-apple-models: tool calling and game AI for Apple Foundation Models
 
 [![CI](https://github.com/SpaceCorps/open-apple-models/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/open-apple-models/actions/workflows/ci.yml)
 ![Platforms: iOS, iPadOS, macOS, visionOS 27](https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20visionOS%2027-blue)
@@ -12,6 +12,8 @@ open-apple-models is a Swift package on Apple's FoundationModels framework (OS 2
 It is for game developers who want on-device NPCs and AI decisions on Apple platforms, and for anyone who needs real tool calls from Apple's model in Swift, from the command line or over an OpenAI-style HTTP API.
 
 > **Status: pre-release.** There are no tagged releases yet, so depend on `main`. The library reports version `0.1.0` and the protocol is v1.0. All measurements in this repository come from macOS 27 on an Apple silicon Mac. iOS, iPadOS and visionOS are supported targets: CI builds the four Swift libraries for iOS, and visionOS builds with Xcode 27 but is not built in CI. Nothing has been measured on an iPhone, iPad or Vision Pro yet.
+
+[Try it](#try-it) · [Install](#install) · [Quick start](#quick-start) · [Game AI](#game-ai-guidance) · [How it works](#how-it-works) · [Documentation](#documentation)
 
 ## Why this exists
 
@@ -408,6 +410,14 @@ The suite has 333 Swift Testing tests in four targets. 20 of them run against th
 - CI ([ci.yml](.github/workflows/ci.yml)) builds everything for macOS, builds the four Swift libraries for iOS and runs the tests on an Xcode 27 runner.
 
 New protocol methods go in as a `BridgeExtension`; [PROTOCOL.md §11](docs/PROTOCOL.md#11-extending-the-protocol-adding-methods) shows the pattern and the scripted-model tests to add.
+
+## Related projects
+
+- [open-android-models](https://github.com/SpaceCorps/open-android-models): the same for Gemini Nano on Android
+- [Swindle](https://github.com/SpaceCorps/swindle-releases): a trading game whose vendors run on Apple Foundation Models
+- [Space3d](https://github.com/SpaceCorps/Space3d): cross-platform 3D game engine in Rust
+
+Built by [SpaceCorps](https://spacecorps.tech). More projects: [github.com/SpaceCorps](https://github.com/SpaceCorps).
 
 ## License
 
