@@ -84,8 +84,8 @@ import Testing
         let last = try #require(script.requests.last)
         #expect(last.toolOutputs.last?.id == id)
         #expect(last.toolOutputs.last?.toolName == "get_weather")
-        // Generation continued after the tool output with an empty prompt.
-        #expect(last.lastPrompt == "")
+        // Generation continued after the tool output with a prompt that restates the request.
+        #expect(last.lastPrompt?.hasPrefix("Use the tool results above to answer my request:") == true)
     }
 
     @Test func parallelToolCalls() async throws {
