@@ -15,9 +15,17 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
+  package:
+    name: Verify Swift package and portable tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check-source.sh
+
   build:
     name: Build (macOS + iOS) and test
-    # GitHub's Xcode 27 image (preview). FoundationModels' macOS/iOS 27 APIs
+    # GitHub's standard Xcode 27 image. FoundationModels' macOS/iOS 27 APIs
     # need the Xcode 27 SDK to compile.
     runs-on: xcode-27
     timeout-minutes: 45
@@ -59,7 +67,7 @@ jobs:
 
   release:
     name: Publish GitHub release
-    needs: build
+    needs: [package, build]
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:

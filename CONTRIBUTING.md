@@ -4,6 +4,8 @@ SwiftPM discovers the product targets in [src](src/) and the test targets in [Te
 
 ## Development
 
+On Linux or macOS with Swift 6.2+, `bash scripts/check-source.sh` verifies SwiftPM source discovery, parses the Swift files and runs the HTTP parser tests in a temporary package. The full suite needs Apple’s frameworks.
+
 Use macOS 27 or later with Xcode 27. The default tests use the scripted model. Run socket tests serially because they use blocking reads.
 
 ```sh
