@@ -729,7 +729,7 @@ empty script. Hosts can disable scripted models (`BridgeConfiguration.allowsScri
 ## 11. Extending the protocol (adding methods)
 
 The engine is a method registry; method sets plug in as a `BridgeExtension` (Swift). The game methods are one
-(`Sources/OpenAppleModelsBridge/Game/`); this sketch adds a hypothetical quest narrator:
+(`src/OpenAppleModelsBridge/Game/`); this sketch adds a hypothetical quest narrator:
 
 ```swift
 import OpenAppleModels
@@ -784,7 +784,7 @@ put the extension in the `OpenAppleModelsBridge` module and return a fresh insta
 `BridgeConfiguration.standardExtensions()`:
 
 ```swift
-// In Sources/OpenAppleModelsBridge/BridgeConfiguration.swift (edit the existing function):
+// In src/OpenAppleModelsBridge/BridgeConfiguration.swift (edit the existing function):
 public static func standardExtensions() -> [any BridgeExtension] {
     [GameExtension(), QuestMethods()]
 }
