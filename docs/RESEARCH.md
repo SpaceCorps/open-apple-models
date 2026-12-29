@@ -49,7 +49,7 @@ The test prompts clearly needed a tool (weather, inventory, dice rolls):
 | Structured output (schema) plus tools in one turn | The tool runs first, then valid JSON comes out (3 of 3). |
 | Enum-constrained decision (`anyOf`) | 10 of 10 valid, about 1.2 s each. |
 | Regex `pattern` guides | ❌ Most throw "unsupported generation guide". Only literals and simple alternations work. |
-| Continuing after a trailing tool output with an **empty prompt** | ✅ `respond(to: "")` uses the injected output naturally (12 of 12 across four variants). |
+| Continuing after a trailing tool output with an **empty prompt** | ✅ `respond(to: "")` uses the injected output naturally (12 of 12 across four variants). With earlier history, failed calls or several tool rounds it answered in only 3 of 12, against 11 of 12 when the prompt restates the request, so the server does that. |
 | `ToolOutput.id` ≠ `ToolCall.id` | ❌ Inference fails ("Unable to tokenize prompt"). |
 | `@Generable`, `@SessionPropertyEntry` macros | Unavailable with only the Command Line Tools installed (no `FoundationModelsMacros` plugin). |
 
@@ -111,5 +111,5 @@ What this means for games:
 3. **Tools are defined at runtime from JSON Schema**, converted through `DynamicGenerationSchema`, with guides only where the model supports them.
 4. **External tools suspend on a continuation** until the host supplies the result. Waits of 70 s or more were fine.
 5. **Tool errors become error outputs**, never thrown, so the model can recover.
-6. **The OpenAI server is stateless.** Each request rebuilds the transcript, and a trailing tool result continues with an empty prompt.
+6. **The OpenAI server is stateless.** Each request rebuilds the transcript, and a trailing tool result continues with a prompt that restates the last user request.
 7. **NPC dialogue is text-first**, with guardrail-aware fallbacks. The measurements are in §5.

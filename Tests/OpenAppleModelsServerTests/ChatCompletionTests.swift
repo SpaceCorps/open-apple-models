@@ -88,6 +88,18 @@ import Testing
         #expect(last.lastPrompt?.hasPrefix("Use the tool results above to answer my request:") == true)
     }
 
+    @Test func estimatedUsageCountsToolDefinitions() async throws {
+        func promptTokens(_ tools: String) async throws -> Int {
+            let script = ModelScript([.toolCalls([.init(name: "get_weather", arguments: ["city": "Oslo"])])])
+            let result = try await TestServers.make(script).chat(#"{"messages": \#(Self.hi), "tools": [\#(tools)]}"#)
+            #expect(Self.finishReason(result) == "tool_calls")
+            return try #require(result.body["usage"]?["prompt_tokens"]?.intValue)
+        }
+        let one = try await promptTokens(Fixtures.weatherTool)
+        let two = try await promptTokens("\(Fixtures.weatherTool), \(Fixtures.timeTool)")
+        #expect(two > one)
+    }
+
     @Test func parallelToolCalls() async throws {
         let calls: [ModelScript.ScriptedToolCall] = [
             .init(name: "get_weather", arguments: ["city": "Oslo"]),
@@ -235,6 +247,10 @@ import Testing
         #expect(script.requests.isEmpty)
     }
 
+    struct TokenGeneratorError: Error, CustomStringConvertible {
+        var description: String { "Provided 13088 tokens, but the maximum allowed is 8192." }
+    }
+
     static func failing(_ error: any Error & Sendable) -> ModelScript { ModelScript([.fail(error)]) }
 
     @Test func modelErrorsMapToOpenAIErrors() async throws {
@@ -246,6 +262,11 @@ import Testing
             .init(contextSize: 8192, tokenCount: 9000, debugDescription: "too long"))))
             .chat(#"{"messages": \#(Self.hi)}"#)
         Self.expectError(overflow, status: 400, code: "context_length_exceeded")
+
+        // Far over the limit the token generator throws an error type of its own.
+        let farOver = try await TestServers.make(Self.failing(TokenGeneratorError()))
+            .chat(#"{"messages": \#(Self.hi)}"#)
+        Self.expectError(farOver, status: 400, code: "context_length_exceeded")
 
         let limited = try await TestServers.make(Self.failing(LanguageModelError.rateLimited(
             .init(resetDate: Date().addingTimeInterval(30), debugDescription: "slow down"))))
