@@ -12,12 +12,13 @@ struct MappedConversation: Sendable {
     var instructions: String?
     /// Conversation entries before the prompt (no instructions entry).
     var history: [Transcript.Entry]
-    /// The prompt to run. Empty when the conversation ends with tool results.
+    /// The prompt to run. Restates the last user request when the conversation
+    /// ends with tool results.
     var prompt: Prompt
     /// Plain text of the prompt (images omitted), for logging and estimates.
     var promptText: String
     /// True when the conversation ended with tool results and generation
-    /// continues after them with an empty prompt.
+    /// continues after them with a prompt that restates the last user request.
     var continuesAfterToolOutput: Bool
 }
 
@@ -32,6 +33,12 @@ enum MessageMapper {
     private enum UserPart {
         case text(String)
         case image(ImageDecoding.Decoded)
+    }
+
+    /// A request of up to 600 characters as it is. Of a longer one the start and
+    /// the end: people paste a log or a file and ask about it below or above.
+    static func shortened(_ request: String) -> String {
+        request.count <= 600 ? request : "\(request.prefix(300)) […] \(request.suffix(300))"
     }
 
     /// The tool calls of the latest assistant message, while their tool
@@ -165,7 +172,7 @@ enum MessageMapper {
             let request = lastUserText.trimmingCharacters(in: .whitespacesAndNewlines)
             let nudge = request.isEmpty
                 ? "Continue: use the tool results above to answer."
-                : "Use the tool results above to answer my request: \(request.prefix(600))"
+                : "Use the tool results above to answer my request: \(shortened(request))"
             return MappedConversation(
                 instructions: joinedInstructions, history: entries, prompt: Prompt(nudge),
                 promptText: nudge, continuesAfterToolOutput: true)

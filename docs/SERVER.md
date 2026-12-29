@@ -152,7 +152,7 @@ Unknown paths return `404` with `code: "unknown_url"`. A wrong method returns `4
 | `assistant` `tool_calls` | `Transcript.ToolCalls` with the **client's ids**. `arguments` is parsed into `GeneratedContent` with key order kept |
 | `tool` messages | `Transcript.ToolOutput(id: tool_call_id, toolName:)`, with the name taken from the matching call. Outputs are placed in the order of the calls, whatever order the client sent them in |
 | Last message is `user` | That message becomes the prompt. Everything before it becomes history |
-| Last message is `tool` | Generation continues after the tool output with an **empty prompt**, which works reliably on-device |
+| Last message is `tool` | Generation continues after the tool output with a prompt that **restates the last user request** (the start and the end of one over 600 characters). With an empty prompt the model often kept calling tools or asked for the question again |
 | `tools` | `AgentTool.external(...)` plus the configured server tools |
 | `tool_choice` `auto` / `none` / `required` / `{"type":"function",…}` / `allowed_tools` | `ToolPolicy.choice` = `.auto` / `.none` / `.required` / `.tool(name)`, and `enabledTools`. `required` and named choices apply to the **first model step only** (the core's steering), so the model cannot loop |
 | `parallel_tool_calls: false` | Only the first call is returned |
@@ -187,7 +187,7 @@ Ignored without error: `user`, `metadata`, `store`, `logprobs`, `top_logprobs`,
 | `tools` → `tool_calls` | Never (0/54 attempts). Tool syntax leaks into `content` about 30% of the time | **Yes**, with `finish_reason: "tool_calls"`. Parallel calls work (live: Paris and Tokyo in one response, 3/3) |
 | `tool_choice: "required"` / named | 500 "An unsupported generation guide was used." | **Works**. Applies to the first step only, so the loop cannot run away |
 | `tool_choice: "none"` / `allowed_tools` | — | Works (tools are hidden from the model) |
-| `role: "tool"` round trips | Work | Work (continuation with an empty prompt) |
+| `role: "tool"` round trips | Work | Work (the continuation restates the last user request) |
 | Streaming | Always on, even without `"stream": true` | Only when requested. Standard chunks, `include_usage`, `[DONE]` |
 | `max_tokens` | Ignored (only `max_completion_tokens` works). `finish_reason` is always `stop` | Both work. `finish_reason: "length"` is reported |
 | `stop` | 400 | Supported (string or up to 4 strings) |
@@ -336,7 +336,7 @@ Latency depends on what else is using the on-device model at the time.
 - **Structured output does not stream:** `json_schema` and `json_object` content arrives
   as one final chunk.
 - **Approximate `usage`** for responses that end on `tool_calls` or a stop sequence, and for
-  refusals, is estimated at about 4 characters per token. Completed answers report the
+  refusals, is estimated at about 3.6 characters per token, tool definitions included. Completed answers report the
   model's own counts.
 - **`refusal` text** is the framework's refusal description, not a model-written
   explanation.

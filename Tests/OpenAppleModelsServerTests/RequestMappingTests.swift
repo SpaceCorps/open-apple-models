@@ -107,6 +107,19 @@ import Testing
         #expect(outputs.map { Agent.text(ofSegments: $0.segments) } == ["snow", "sunny"])
     }
 
+    @Test func aLongRequestKeepsItsStartAndItsEnd() throws {
+        let log = String(repeating: "x", count: 5000)
+        let mapped = try Self.map("""
+            [{"role": "user", "content": "Here is a log: \(log) Why does it fail?"},
+             {"role": "assistant", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "f", "arguments": "{}"}}]},
+             {"role": "tool", "tool_call_id": "c1", "content": "x"}]
+            """)
+        #expect(mapped.promptText.contains("Here is a log:"))
+        #expect(mapped.promptText.hasSuffix("Why does it fail?"))
+        #expect(mapped.promptText.count < 700)
+        #expect(MessageMapper.shortened("Short?") == "Short?")
+    }
+
     @Test func toolCallIDsArePairedStrictly() {
         let call = { (id: String) in
             #"{"id": "\#(id)", "type": "function", "function": {"name": "f", "arguments": "{}"}}"#
