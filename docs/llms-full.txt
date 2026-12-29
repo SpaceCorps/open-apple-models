@@ -8,7 +8,7 @@
 
 open-apple-models is an MIT-licensed Swift package on Apple's FoundationModels framework (iOS, iPadOS, macOS and visionOS 27). It makes the on-device model usable as an agent: it calls tools when it should, stops when it should, and can hand each tool call to your own code (a Swift closure, a game engine, a shell script, an HTTP client). On top of that it has a game layer, the `oam` CLI, an OpenAI-compatible server that returns real `tool_calls`, and a JSON-RPC 2.0 protocol (v1.0) that engines reach over stdio or a C ABI.
 
-Status: pre-release. No tagged releases, so depend on `main`. The library reports version `0.1.0`; the protocol is v1.0. All measurements come from macOS 27 on an Apple silicon Mac. CI builds the four Swift libraries for iOS; visionOS builds with Xcode 27 but is not built in CI. Nothing has been measured on an iPhone, iPad or Vision Pro.
+[Releases](https://github.com/SpaceCorps/open-apple-models/releases/latest) · [SpaceCorps guide](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html). The library reports version `0.1.0`; the protocol is v1.0. All measurements come from macOS 27 on an Apple silicon Mac. CI builds the four Swift libraries for iOS; visionOS builds with Xcode 27 but is not built in CI. Nothing has been measured on an iPhone, iPad or Vision Pro.
 
 ### Why it exists (measured on macOS 27, see RESEARCH.md)
 - `fm serve` (Apple's Chat Completions server) returned 0 tool calls in 54 requests; forcing a tool gave HTTP 500.
@@ -41,7 +41,7 @@ Status: pre-release. No tagged releases, so depend on `main`. The library report
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/SpaceCorps/open-apple-models", branch: "main")
+.package(url: "https://github.com/SpaceCorps/open-apple-models", exact: "0.1.0")
 ```
 
 ---

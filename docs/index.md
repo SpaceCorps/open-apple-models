@@ -1,8 +1,8 @@
 ---
 title: "OpenAppleModels | Real Tool Calling & Agent Loops for Apple Foundation Models"
-description: "MIT-licensed Swift package for per-step tool calling, agent loops, game NPC dialogue and decisions, and an OpenAI-compatible local server on Apple's on-device Foundation Models. Pre-release."
+description: "MIT-licensed Swift package for per-step tool calling, agent loops, game NPC dialogue and decisions, and an OpenAI-compatible local server on Apple's on-device Foundation Models."
 author: "SpaceCorps"
-date: "2026-09-24"
+date: "2026-12-29"
 canonical: "https://spacecorps.github.io/open-apple-models/index.md"
 ---
 
@@ -14,7 +14,7 @@ OpenAppleModels (open-apple-models) is an MIT-licensed Swift package by SpaceCor
 
 - **$0.00 Cloud Cost:** Runs on the device's built-in model by default. No API keys or cloud service.
 - **On-Device:** The package sends no telemetry.
-- **Pre-release:** no tagged releases yet (depend on `main`); all measurements come from macOS 27.
+- [Download the latest release](https://github.com/SpaceCorps/open-apple-models/releases/latest) or read the [SpaceCorps guide](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html).
 - **333 Automated Tests:** 312 run in CI without Apple Intelligence (model-driven ones on the deterministic `ScriptedLanguageModel`); 21 are opt-in: 20 run against the real model with `OAM_LIVE_TESTS=1`, and one keeps a live server up for manual testing (`OAM_SERVE_SECONDS`).
 - **10/10 Valid Enum Decisions:** Constrained decoding for game AI choices (about 1.2 s each, measured on macOS 27).
 
@@ -145,16 +145,16 @@ oam demo tavern
 
 ## Technical Documentation Index
 
-- [Architecture & Design (`ARCHITECTURE.md`)](https://spacecorps.github.io/open-apple-models/ARCHITECTURE.md)
-- [Game Engine Integration Guide (`GAMES.md`)](https://spacecorps.github.io/open-apple-models/GAMES.md)
-- [JSON-RPC 2.0 Wire Protocol (`PROTOCOL.md`)](https://spacecorps.github.io/open-apple-models/PROTOCOL.md)
-- [CLI Reference Manual (`CLI.md`)](https://spacecorps.github.io/open-apple-models/CLI.md)
-- [OpenAI Server Specification (`SERVER.md`)](https://spacecorps.github.io/open-apple-models/SERVER.md)
-- [Research & Probing Benchmark Data (`RESEARCH.md`)](https://spacecorps.github.io/open-apple-models/RESEARCH.md)
-- [Agent Hub Manifest (`llms.txt`)](https://spacecorps.github.io/open-apple-models/llms.txt)
-- [Exhaustive Agent Manual (`llms-full.txt`)](https://spacecorps.github.io/open-apple-models/llms-full.txt)
-- [Authentication & Requirements (`auth.md`)](https://spacecorps.github.io/open-apple-models/auth.md)
-- [Pricing & Open Source License (`pricing.md`)](https://spacecorps.github.io/open-apple-models/pricing.md)
-- [About SpaceCorps (`about.html`)](https://spacecorps.github.io/open-apple-models/about.html)
-- [Contact & Support (`contact.html`)](https://spacecorps.github.io/open-apple-models/contact.html)
+- [Architecture & Design (`ARCHITECTURE.md`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/ARCHITECTURE.md)
+- [Game Engine Integration Guide (`GAMES.md`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/GAMES.md)
+- [JSON-RPC 2.0 Wire Protocol (`PROTOCOL.md`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/PROTOCOL.md)
+- [CLI Reference Manual (`CLI.md`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/CLI.md)
+- [OpenAI Server Specification (`SERVER.md`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/SERVER.md)
+- [Research & Probing Benchmark Data (`RESEARCH.md`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/RESEARCH.md)
+- [Agent Hub Manifest (`llms.txt`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/llms.txt)
+- [Exhaustive Agent Manual (`llms-full.txt`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/llms-full.txt)
+- [Authentication & Requirements (`auth.md`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/auth.md)
+- [Pricing & Open Source License (`pricing.md`)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/pricing.md)
+- [About SpaceCorps (`about.html`)](https://spacecorps.tech/about.html)
+- [Contact & Support (`contact.html`)](https://spacecorps.tech/contact.html)
 - [Privacy Policy (`privacy.html`)](https://spacecorps.github.io/open-apple-models/privacy.html)
