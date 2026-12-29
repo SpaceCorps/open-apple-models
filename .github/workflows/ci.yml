@@ -3,12 +3,16 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*.*.*']
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   build:
@@ -40,12 +44,41 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Test (scripted model — no Apple Intelligence required)
+      - name: Run Swift tests serially
+        run: swift test --no-parallel
+
+      - name: Package and test the macOS download
+        run: bash scripts/package.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64
+          path: .build/dist/open-apple-models-*.tar.gz*
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-arm64
+          path: dist
+      - name: Verify the tag and publish tested assets
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          major=$(sw_vers -productVersion | cut -d. -f1)
-          if [ "$major" -ge 27 ]; then
-            # Serial: socket tests use blocking reads, and CI runners have few cores.
-            swift test --no-parallel
-          else
-            echo "Runner is macOS $(sw_vers -productVersion); FoundationModels 27 APIs need a macOS 27 host to run tests. Skipping."
-          fi
+          git merge-base --is-ancestor HEAD origin/main
+          (cd dist && sha256sum -c *.sha256)
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Open Apple Models $GITHUB_REF_NAME" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md" dist/*.tar.gz dist/*.sha256
