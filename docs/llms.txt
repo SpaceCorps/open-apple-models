@@ -1,6 +1,6 @@
 # OpenAppleModels: Tool Calling for Apple Foundation Models
 
-> open-apple-models is an MIT-licensed Swift package on Apple's FoundationModels framework (iOS, iPadOS, macOS and visionOS 27). It adds per-step tool steering, runtime JSON-Schema tools (local closures or host-executed), a game layer (NPC dialogue, decisions, content generation), the `oam` CLI, an OpenAI-compatible server that returns real `tool_calls`, and a JSON-RPC 2.0 protocol (v1.0) over stdio or a C ABI. Pre-release: no tagged releases, depend on `main`. Library version 0.1.0.
+> open-apple-models is an MIT-licensed Swift package on Apple's FoundationModels framework (iOS, iPadOS, macOS and visionOS 27). It adds per-step tool steering, runtime JSON-Schema tools (local closures or host-executed), a game layer (NPC dialogue, decisions, content generation), the `oam` CLI, an OpenAI-compatible server that returns real `tool_calls`, and a JSON-RPC 2.0 protocol (v1.0) over stdio or a C ABI. [Releases](https://github.com/SpaceCorps/open-apple-models/releases/latest) · [SpaceCorps guide](https://spacecorps.tech/blog/oam-tool-calling-apple-foundation-models-swift-cli-server.html).
 
 ## Core capabilities
 - **Per-step tool steering (`SteeredLanguageModel`)**: `ToolChoice` applies to the first model step of a turn only (`.auto`, `.none`, `.required`, `.explicit`, `.tool(name)`), so a forced tool call cannot loop. Budgets: `maxToolRounds` (default 4) and `maxToolCalls` (default 12).
@@ -81,10 +81,10 @@ Exit codes: 0 success, 1 failure, 2 usage, 3 model unavailable, 4 guardrail or r
 
 ## Documentation links
 - [README](https://github.com/SpaceCorps/open-apple-models#readme)
-- [Full agent manual (llms-full.txt)](https://spacecorps.github.io/open-apple-models/llms-full.txt)
-- [Architecture (ARCHITECTURE.md)](https://spacecorps.github.io/open-apple-models/ARCHITECTURE.md)
-- [CLI reference (CLI.md)](https://spacecorps.github.io/open-apple-models/CLI.md)
-- [Game layer (GAMES.md)](https://spacecorps.github.io/open-apple-models/GAMES.md)
-- [JSON-RPC protocol (PROTOCOL.md)](https://spacecorps.github.io/open-apple-models/PROTOCOL.md)
-- [Server (SERVER.md)](https://spacecorps.github.io/open-apple-models/SERVER.md)
-- [Research and measurements (RESEARCH.md)](https://spacecorps.github.io/open-apple-models/RESEARCH.md)
+- [Full agent manual (llms-full.txt)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/llms-full.txt)
+- [Architecture (ARCHITECTURE.md)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/ARCHITECTURE.md)
+- [CLI reference (CLI.md)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/CLI.md)
+- [Game layer (GAMES.md)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/GAMES.md)
+- [JSON-RPC protocol (PROTOCOL.md)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/PROTOCOL.md)
+- [Server (SERVER.md)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/SERVER.md)
+- [Research and measurements (RESEARCH.md)](https://github.com/SpaceCorps/open-apple-models/blob/main/docs/RESEARCH.md)

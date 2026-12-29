@@ -71,7 +71,7 @@ else
     start=$(now)
     if swift build --package-path "$ROOT" --scratch-path "$BUILD_PATH" --product oam >"$WORK/build.log" 2>&1; then
         OAM="$BUILD_PATH/debug/oam"
-        warnings=$(grep -E "Sources/oam/.*warning:" "$WORK/build.log" | wc -l | tr -d ' ')
+        warnings=$(grep -E "src/oam/.*warning:" "$WORK/build.log" | wc -l | tr -d ' ')
         if [[ "$warnings" == "0" ]]; then pass "swift build --product oam" "$(since "$start")"; else fail "oam builds without warnings" "$warnings warnings"; fi
     else
         tail -30 "$WORK/build.log"
