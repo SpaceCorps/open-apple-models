@@ -92,7 +92,7 @@ import Testing
              {"role": "tool", "tool_call_id": "call_a", "content": [{"type": "text", "text": "snow"}]}]
             """)
         #expect(mapped.continuesAfterToolOutput)
-        #expect(mapped.promptText.isEmpty)
+        #expect(mapped.promptText.hasPrefix("Use the tool results above to answer my request:"))
         #expect(Self.kinds(mapped.history) == ["prompt", "toolCalls", "toolOutput", "toolOutput"])
         guard case .toolCalls(let calls) = mapped.history[1] else { return }
         #expect(calls.map(\.id) == ["call_a", "call_b"])
