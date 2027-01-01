@@ -267,4 +267,4 @@ _ = try await agent.respond(to: "Swords?", policy: ToolPolicy(choice: .required)
 
 ## 12. License
 
-MIT. Copyright (c) 2026 SpaceCorps Technology OÜ. Not affiliated with Apple. Source: https://github.com/SpaceCorps/open-apple-models
+MIT. Copyright (c) 2027 SpaceCorps Technology OÜ. Not affiliated with Apple. Source: https://github.com/SpaceCorps/open-apple-models
